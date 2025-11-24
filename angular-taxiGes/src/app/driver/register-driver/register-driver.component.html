@@ -1,0 +1,80 @@
+<h3 mat-dialog-title>{{data.mode === 'edit' ? 'Editar' : 'Registar um novo'}} condutor</h3>
+
+<mat-dialog-content>
+  <form [formGroup]="driverForm">
+
+    <div class="details-group">
+      <!-- Name -->
+      <mat-form-field appearance="outline" id="name">
+        <mat-label>Nome</mat-label>
+        <input matInput formControlName="name" />
+      </mat-form-field>
+
+      <!-- Birth Year -->
+      <mat-form-field appearance="outline" id="birthYear">
+        <mat-label>Ano de nascimento</mat-label>
+        <input matInput type="number" formControlName="birthYear" min="1900" [max]="currentYear - 18"
+          [placeholder]="(currentYear - 18).toString()" />
+      </mat-form-field>
+
+      <!-- NIF -->
+      <mat-form-field appearance="outline" id="nif">
+        <mat-label>NIF</mat-label>
+        <input type="number" matInput class="no-arrows" formControlName="nif" placeholder="999999999" />
+      </mat-form-field>
+
+      <!-- License -->
+      <mat-form-field appearance="outline" id="license">
+        <mat-label>Nr. carta</mat-label>
+        <input type="number" matInput class="no-arrows" formControlName="license" />
+      </mat-form-field>
+    </div>
+
+    <!-- Gender -->
+    <div id="gender" class="custom-form-field">
+      <mat-label class="custom-label">Género</mat-label>
+      <mat-radio-group formControlName="gender" class="custom-outline">
+        <mat-radio-button value="feminino">Feminino</mat-radio-button>
+        <mat-radio-button value="masculino">Masculino</mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    <!-- Address -->
+    <div class="custom-form-field">
+      <mat-label class="custom-label">Morada</mat-label>
+      <div class="address-group custom-outline" formGroupName="address">
+        <mat-form-field appearance="outline" id="street">
+          <mat-label>Rua</mat-label>
+          <input matInput formControlName="street" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" id="door">
+          <mat-label>Porta</mat-label>
+          <input matInput formControlName="door" />
+        </mat-form-field>
+
+        <span class="spacer"></span>
+
+        <mat-form-field appearance="outline" id="zipCode">
+          <mat-label>Código Postal</mat-label>
+          <input matInput formControlName="zipCode" (blur)="lookupLocality()" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" id="locality">
+          <mat-label>Localidade</mat-label>
+          <input matInput formControlName="locality" readonly />
+        </mat-form-field>
+      </div>
+    </div>
+  </form>
+
+    <mat-error class="error" *ngIf="errorMessage">{{ errorMessage }}</mat-error>
+    <mat-error class="error" *ngIf="driverForm.get('nif')?.invalid">NIF deve ter 9 digitos.</mat-error>
+    <mat-error class="error" *ngIf="driverForm.get('birthYear')?.invalid">Deve ter pelo menos 18 anos de idade.</mat-error>
+
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close cdkFocusInitial>Cancelar</button>
+  <button mat-flat-button (click)="data.mode === 'edit' ? editDriver() : createDriver()" [disabled]="driverForm.invalid">Concluir</button>
+</mat-dialog-actions>

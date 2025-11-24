@@ -1,0 +1,35 @@
+<mat-card>
+  <mat-card-header>Definir Preços por Minuto</mat-card-header>
+  <div class="basic">
+    <mat-form-field>
+      <mat-label>Preço por minuto (Básico)</mat-label>
+      <input matInput type="number" [(ngModel)]="priceBasic">
+    </mat-form-field>
+    <div class="checkprice" *ngIf="isvalidpricebasic">
+    </div>
+  </div>
+  <div class="lux">
+        
+    <mat-form-field>
+      <mat-label>Preço por minuto (Luxuoso)</mat-label>
+      <input matInput type="number" [(ngModel)]="priceLuxury">
+    </mat-form-field>
+    <div class="checkprice" *ngIf="isvalidpricelux">
+
+    </div>
+
+  </div>
+  <div class="noc">
+    <mat-form-field>
+      <mat-label>Acréscimo noturno (%)</mat-label>
+      <input matInput type="number" [(ngModel)]="nightSurchargePercent" min="0" required>
+    </mat-form-field>
+  
+    <div class="checkprice" *ngIf="isvalidpricenoc">
+
+    </div>
+  </div>
+  <button mat-raised-button color="primary" (click)="savePrices()" 
+  [disabled]="!isvalidpricebasic || !isvalidpricelux || !isvalidpricenoc">Guardar</button>
+  <button mat-raised-button color="primary" (click)="goToRegisterviagem()">Simular Viagem</button>
+</mat-card>

@@ -1,0 +1,4 @@
+<h2 *ngIf="client?.gender==='masculino'">Bem-vindo, {{client?.name}}!</h2>
+<h2 *ngIf="client?.gender==='feminino'">Bem-vinda, {{client?.name}}!</h2>
+
+<button mat-raised-button (click)="requestRide()">Pedir viagem</button>

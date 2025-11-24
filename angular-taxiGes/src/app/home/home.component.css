@@ -1,0 +1,38 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 64px);
+}
+
+mat-card {
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.tab-content {
+  padding: 20px 5px 5px 5px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+}
+
+.tab-content button,
+form * {
+  flex-grow: 1;
+}
+
+.separator {
+  margin-block: 5px;
+}
+
+form {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  display: none !important;
+}

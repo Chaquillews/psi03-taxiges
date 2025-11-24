@@ -1,0 +1,32 @@
+<h3 mat-dialog-title>Criar conta de cliente</h3>
+
+<mat-dialog-content>
+  <form [formGroup]="clientForm">
+    <!-- NIF -->
+    <mat-form-field appearance="outline" id="nif" class="no-subscript-space " hideRequiredMarker>
+      <mat-label>NIF</mat-label>
+      <input type="number" matInput class="no-arrows" formControlName="nif" placeholder="999999999" />
+    </mat-form-field>
+
+    <!-- Name -->
+    <mat-form-field appearance="outline" id="name" hideRequiredMarker>
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="name" />
+    </mat-form-field>
+
+    <!-- Gender -->
+    <div id="gender" class="custom-form-field">
+      <mat-label class="custom-label">Género</mat-label>
+      <mat-radio-group formControlName="gender" class="custom-outline">
+        <mat-radio-button value="feminino">Feminino</mat-radio-button>
+        <mat-radio-button value="masculino">Masculino</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </form>
+  <mat-error class="error" *ngIf="errorMessage">{{ errorMessage }}</mat-error>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close cdkFocusInitial>Cancelar</button>
+  <button mat-flat-button [disabled]="clientForm.invalid" (click)="submit()">Registar</button>
+</mat-dialog-actions>

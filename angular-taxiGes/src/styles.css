@@ -1,0 +1,94 @@
+/* You can add global styles to this file, and also import other style files */
+
+h1 {
+  font-weight: bolder;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.error {
+  margin-block: 0.5rem;
+  color: darkred;
+  font-size: smaller;
+  text-align: center;
+}
+
+.custom-form-field {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  font-family: Roboto, Arial, sans-serif;
+}
+
+.custom-form-field mat-radio-group {
+  display: flex;
+  justify-content: space-evenly;
+  flex-direction: row;
+}
+
+.custom-form-field .custom-outline {
+  position: relative;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--mat-sys-outline);
+  border-radius: 4px;
+}
+
+.custom-form-field .custom-label {
+  position: absolute;
+  transform: translate(12px, -10px);
+  font-size: var(--mat-sys-body-small-size);
+  color: var(--mat-sys-on-surface-variant);
+  background-color: var(--mat-sys-surface);
+  padding-inline: 4px;
+  z-index: 2;
+}
+
+.accent-raised-button {
+  background-color: var(--mat-sys-primary) !important;
+  color: var(--mat-sys-on-primary) !important;
+}
+
+.accent-raised-button:hover {
+  opacity: 90%;
+}
+
+.no-arrows::-webkit-inner-spin-button,
+.no-arrows::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.no-arrows {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.container {
+  display: flex;
+  padding: 10px;
+  flex-direction: column;
+  align-items: center;
+}
+
+mat-card {
+  margin-bottom: 10px;
+  width: 100%;
+  max-width: 800px;
+}
+
+mat-card:last-of-type {
+  margin-bottom: 0;
+}
+
+mat-card-header {
+  display: flex;
+  align-items: center;
+}

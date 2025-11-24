@@ -1,0 +1,46 @@
+<h3 mat-dialog-title>Requisitar um táxi</h3>
+<mat-dialog-content>
+    Escolha o seu horário de trabalho:
+    <form [formGroup]="requestTaxiForm">
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Data de início</mat-label>
+            <input matInput type="datetime-local" formControlName="startDate">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Data de fim</mat-label>
+            <input matInput type="datetime-local" formControlName="endDate">
+        </mat-form-field>
+        <ng-container
+            *ngIf="isShiftTimeValid && availableTaxis.length > 0 && !requestTaxiForm.errors?.['startDateNotInFuture']">
+            <div>
+                Escolha o táxi que deseja requisitar:
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Táxis disponíveis:</mat-label>
+                    <mat-select formControlName="taxiId">
+                        <mat-option *ngFor="let taxi of availableTaxis" [value]="taxi.id">
+                            {{ taxi.brand }} {{ taxi.model }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </ng-container>
+
+        <mat-error *ngIf="requestTaxiForm.errors?.['startDateNotInFuture']">
+            A data de início tem de ser posterior à data atual.
+        </mat-error>
+        <mat-error *ngIf="requestTaxiForm.errors?.['dateInvalid']">
+            A data de fim deve ser posterior à de início.
+        </mat-error>
+        <mat-error *ngIf="requestTaxiForm.errors?.['shiftTooLong']">
+            A duração do turno não pode ser superior a 8 horas.
+        </mat-error>
+        <mat-error *ngIf="requestTaxiForm.get('endDate')?.errors?.['shiftOverlap']">
+            Já existe um turno que interseta esse horário.
+        </mat-error>
+    </form>
+    <mat-dialog-actions>
+        <button mat-button mat-dialog-close cdkFocusInitial>Cancelar</button>
+        <button mat-flat-button [disabled]="requestTaxiForm.invalid" (click)="submit()">Registar</button>
+    </mat-dialog-actions>
+</mat-dialog-content>

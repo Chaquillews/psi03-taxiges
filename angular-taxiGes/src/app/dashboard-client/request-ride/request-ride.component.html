@@ -1,0 +1,86 @@
+<p mat-dialog-title style="height: 1rem;"></p>
+
+<mat-dialog-content>
+  <form [formGroup]="requestRideForm">
+
+    <!-- Origin -->
+    <div class="custom-form-field">
+      <mat-label class="custom-label">Origem</mat-label>
+      <div class="address-group custom-outline">
+        <mat-form-field appearance="outline" id="street">
+          <mat-label>Rua</mat-label>
+          <input matInput formControlName="o_street" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" id="door">
+          <mat-label>Porta</mat-label>
+          <input matInput formControlName="o_door" />
+        </mat-form-field>
+
+        <span class="spacer"></span>
+
+        <mat-form-field appearance="outline" id="zipCode">
+          <mat-label>Código Postal</mat-label>
+          <input matInput formControlName="o_zipCode" (blur)="lookupLocality('origin')" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" id="locality">
+          <mat-label>Localidade</mat-label>
+          <input matInput formControlName="o_locality" readonly />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <!-- Destination -->
+    <div class="custom-form-field">
+      <mat-label class="custom-label">Destino</mat-label>
+      <div class="address-group custom-outline">
+        <mat-form-field appearance="outline" id="street">
+          <mat-label>Rua</mat-label>
+          <input matInput formControlName="d_street" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" id="door">
+          <mat-label>Porta</mat-label>
+          <input matInput formControlName="d_door" />
+        </mat-form-field>
+
+        <span class="spacer"></span>
+
+        <mat-form-field appearance="outline" id="zipCode">
+          <mat-label>Código Postal</mat-label>
+          <input matInput formControlName="d_zipCode" (blur)="lookupLocality('destination')" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" id="locality">
+          <mat-label>Localidade</mat-label>
+          <input matInput formControlName="d_locality" readonly />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <!-- Nr People -->
+    <mat-form-field appearance="outline" id="people" hideRequiredMarker>
+      <mat-label>Nr. pessoas</mat-label>
+      <input matInput type="number" formControlName="people" min="1" />
+    </mat-form-field>
+
+    <!-- Comfort -->
+    <div id="comfort" class="custom-form-field">
+      <mat-label class="custom-label">Conforto</mat-label>
+      <mat-radio-group formControlName="comfort" class="custom-outline">
+        <mat-radio-button value="básico">Básico</mat-radio-button>
+        <mat-radio-button value="luxuoso">Luxuoso</mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+  </form>
+  <mat-error class="error" *ngIf="errorMessage">{{ errorMessage }}</mat-error>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close cdkFocusInitial>Cancelar</button>
+  <button mat-flat-button [disabled]="requestRideForm.invalid" (click)="submit()">
+    Registar
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,29 @@
+<mat-card>
+  <mat-card-header>Simular Custo de Viagem</mat-card-header>
+  <div class="conforto">
+    <mat-form-field>
+      <mat-label>Nível de conforto</mat-label>
+      <mat-select [(ngModel)]="selectedComfort">
+        <mat-option value="básico">Básico</mat-option>
+        <mat-option value="luxuoso">Luxuoso</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <div class="inicio">
+    <mat-form-field>
+      <mat-label>Data/hora início</mat-label>
+      <input matInput type="datetime-local" [(ngModel)]="startDateTime">
+    </mat-form-field>
+  </div>
+  <div class="fim">
+    <mat-form-field>
+      <mat-label>Data/hora fim</mat-label>
+      <input matInput type="datetime-local" [(ngModel)]="endDateTime">
+    </mat-form-field>
+  </div>
+  <button mat-raised-button color="accent" (click)="calculateCost()">Calcular Custo</button>
+  <button mat-raised-button color="primary" (click)="goToViagemSettings()">Definições de Viagem</button>
+  <p *ngIf="calculatedCost !== null">
+    Custo estimado: €{{ calculatedCost }}
+  </p>
+</mat-card>

@@ -1,0 +1,25 @@
+.footer-label {
+    font-weight: bold;
+}
+
+.clickable-row {
+    cursor: pointer;
+}
+
+.hoverable-row {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.hoverable-row:hover {
+    background-color: #f0f0f0;
+    cursor: pointer;
+}
+
+.expanded-row {
+    background-color: #fafafa;
+}
+
+.expanded-row mat-cell {
+    padding: 16px;
+}

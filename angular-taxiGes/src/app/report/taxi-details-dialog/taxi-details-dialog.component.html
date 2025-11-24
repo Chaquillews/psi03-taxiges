@@ -1,0 +1,13 @@
+<h2 mat-dialog-title>Detalhes do Táxi</h2>
+
+<mat-dialog-content>
+    <p><strong>Marca:</strong> {{ data.taxi.brand }}</p>
+    <p><strong>Modelo:</strong> {{ data.taxi.model }}</p>
+    <p><strong>Matrícula:</strong> {{ data.taxi.plate }}</p>
+    <p><strong>Ano:</strong> {{ data.taxi.year || 'N/A' }}</p>
+    <!-- Adiciona mais campos conforme necessário -->
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button (click)="onClose()">Fechar</button>
+</mat-dialog-actions>

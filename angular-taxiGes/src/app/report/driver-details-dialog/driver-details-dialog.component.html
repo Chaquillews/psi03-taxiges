@@ -1,0 +1,18 @@
+<h2 mat-dialog-title>Detalhes do Motorista</h2>
+
+<mat-dialog-content>
+    <p><strong>Género:</strong> {{ data.driver.gender }}</p>
+    <p><strong>NIF:</strong> {{ data.driver.nif }}</p>
+    <p><strong>Ano de Nascimento:</strong> {{ data.driver.birthYear }}</p>
+    <p><strong>Licença:</strong> {{ data.driver.license }}</p>
+
+    <h3>Endereço</h3>
+    <p><strong>Rua:</strong> {{ data.driver.address?.street || 'N/A' }}</p>
+    <p><strong>Localidade:</strong> {{ data.driver.address?.locality || 'N/A' }}</p>
+    <p><strong>Código Postal:</strong> {{ data.driver.address?.zipCode || 'N/A' }}</p>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button (click)="onClose()">Fechar</button>
+</mat-dialog-actions>

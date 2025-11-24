@@ -1,0 +1,140 @@
+<div class="container" style="padding: 16px;">
+    <h2>Relatório de Atividade</h2>
+
+    <!-- Filtros de data e hora -->
+    <div class="filters" style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px;">
+        <mat-form-field appearance="fill">
+            <mat-label>Data de Início</mat-label>
+            <input matInput [matDatepicker]="startPicker" [(ngModel)]="startDateOnly" />
+            <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+            <mat-datepicker #startPicker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Hora de Início</mat-label>
+            <input matInput type="time" [(ngModel)]="startTime" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Data de Fim</mat-label>
+            <input matInput [matDatepicker]="endPicker" [(ngModel)]="endDateOnly" />
+            <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+            <mat-datepicker #endPicker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Hora de Fim</mat-label>
+            <input matInput type="time" [(ngModel)]="endTime" />
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" (click)="onDateOrTimeChange()">Gerar Relatório</button>
+    </div>
+
+    <!-- Relatório só aparece depois de gerar -->
+    <div *ngIf="reportGenerated">
+        <h3 style="margin-top: 24px;">Estatísticas dos Motoristas</h3>
+
+        <mat-accordion multi style="margin-bottom: 32px;">
+            <mat-expansion-panel *ngFor="let summary of driverSummaries" (opened)="toggleDriver(summary.driver)">
+                <mat-expansion-panel-header>
+                    <mat-panel-title style="font-size: 1.2rem;">
+                        {{ summary.person.name }}
+                    </mat-panel-title>
+                    <button mat-icon-button color="primary" (click)="openDriverDetails(summary.driver)"
+                        aria-label="Ver detalhes do motorista">
+                        <mat-icon>info</mat-icon>
+                    </button>
+                    <mat-panel-description
+                        style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px;">
+                        <div><strong>Horas:</strong> {{ summary.totalHours.toFixed(1) }} h</div>
+                        <div><strong>Distância:</strong> {{ summary.totalDistance.toFixed(1) }} km</div>
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+
+
+                <div *ngIf="tripsByDriver[summary.driver._id]?.length; else noTrips" style="padding: 16px 0;">
+                    <table class="mat-elevation-z2" style="width: 100%; border-collapse: collapse; font-size: 16px;">
+                        <thead>
+                            <tr style="background: #f0f0f0;">
+                                <th style="text-align: left; padding: 12px;">Início</th>
+                                <th style="text-align: left; padding: 12px;">Fim</th>
+                                <th style="text-align: right; padding: 12px;">Duração (h)</th>
+                                <th style="text-align: right; padding: 12px;">Distância (km)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let trip of tripsByDriver[summary.driver._id]">
+                                <td style="padding: 12px;">{{ trip.startTime | date: 'short' }}</td>
+                                <td style="padding: 12px;">{{ trip.endTime | date: 'short' }}</td>
+                                <td style="text-align: right; padding: 12px;">{{ trip.durationHours.toFixed(1) }}</td>
+                                <td style="text-align: right; padding: 12px;">{{ trip.distance.toFixed(1) }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <ng-template #noTrips>
+                    <div style="padding: 16px;"><em>Sem viagens neste período.</em></div>
+                </ng-template>
+            </mat-expansion-panel>
+        </mat-accordion>
+
+        <div style="margin-top: 32px;"></div>
+
+        <!-- Estatísticas dos Táxis -->
+        <h3 style="margin-top: 24px;">Estatísticas dos Taxis</h3>
+
+        <mat-accordion multi style="margin-bottom: 32px;">
+            <mat-expansion-panel *ngFor="let summary of taxiSummaries" (opened)="toggleTaxi(summary.taxi._id)">
+                <mat-expansion-panel-header>
+                    <mat-panel-title style="font-size: 1.2rem;">
+                        {{ summary.taxi.brand }} {{ summary.taxi.model }} ({{ summary.taxi.plate }})
+                    </mat-panel-title>
+                    <button mat-icon-button color="primary" (click)="openTaxiDetails(summary.taxi)"
+                        aria-label="Ver detalhes do táxi">
+                        <mat-icon>info</mat-icon>
+                    </button>
+                    <mat-panel-description
+                        style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px;">
+                        <div><strong>Horas:</strong> {{ summary.totalHours.toFixed(1) }} h</div>
+                        <div><strong>Distância:</strong> {{ summary.totalDistance.toFixed(1) }} km</div>
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+
+
+                <div *ngIf="tripsByTaxi[summary.taxi._id]?.length; else noTaxiTrips" style="padding: 16px 0;">
+                    <table class="mat-elevation-z2" style="width: 100%; border-collapse: collapse; font-size: 16px;">
+                        <thead>
+                            <tr style="background: #f0f0f0;">
+                                <th style="text-align: left; padding: 12px;">Início</th>
+                                <th style="text-align: left; padding: 12px;">Fim</th>
+                                <th style="text-align: right; padding: 12px;">Duração (h)</th>
+                                <th style="text-align: right; padding: 12px;">Distância (km)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let trip of tripsByTaxi[summary.taxi._id]">
+                                <td style="padding: 12px;">{{ trip.startTime | date: 'short' }}</td>
+                                <td style="padding: 12px;">{{ trip.endTime | date: 'short' }}</td>
+                                <td style="text-align: right; padding: 12px;">{{ trip.durationHours.toFixed(1) }}</td>
+                                <td style="text-align: right; padding: 12px;">{{ trip.distance.toFixed(1) }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <ng-template #noTaxiTrips>
+                    <div style="padding: 16px;"><em>Sem viagens neste período.</em></div>
+                </ng-template>
+            </mat-expansion-panel>
+        </mat-accordion>
+
+        <!-- Totais de motoristas -->
+        <div style="margin-top: 24px; font-size: 1.15rem;">
+            <strong>Total de Motoristas:</strong> {{ driverSummaries.length }}<br />
+            <strong>Total de Viagens:</strong> {{ getTotalDriverTrips() }}<br />
+            <strong>Total de Horas:</strong> {{ getTotalDriverHours().toFixed(1) }} h<br />
+            <strong>Total de Distância:</strong> {{ getTotalDriverDistance().toFixed(1) }} km
+        </div>
+    </div>
+</div>

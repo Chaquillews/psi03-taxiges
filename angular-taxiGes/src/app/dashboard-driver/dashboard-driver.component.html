@@ -1,0 +1,151 @@
+<div class="container">
+  <h2 *ngIf="driver && driver.gender==='masculino'">Bem vindo, {{ driver.name }}!</h2>
+  <h2 *ngIf="driver && driver.gender==='feminino'">Bem vinda, {{ driver.name }}!</h2>
+
+  <mat-card>
+    <mat-card-header>
+      <h3 mat-card-title>Informação de turno</h3>
+      <div style="flex: 1"></div>
+      <button mat-icon-button (click)="getCurrentShift()">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p *ngIf="!currentShift"> De momento, não existe nenhum turno ativo associado a si. </p>
+
+      <div *ngIf="currentShift">
+        <p><b>Horário:</b> {{ displayShift(currentShift) }}</p>
+        <p><b>Taxi:</b> {{ displayTaxi(currentShift.taxi) }}</p>
+        <p><b>Conforto:</b> {{ currentShift.taxi.comfort }}</p>
+        <p><b>Preço:</b> </p>
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions *ngIf="!currentShift">
+      <div class="container">
+        <button mat-flat-button (click)="requestTaxi()"> Requisitar táxi </button>
+      </div>
+    </mat-card-actions>
+  </mat-card>
+
+  <mat-card *ngIf="currentTrip">
+    <mat-card-header>
+      <h3 mat-card-title>Viagem a decorrer</h3>
+      <div style="flex: 1"></div>
+      <button mat-icon-button (click)="getCurrentTrip()">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p><b>Estado:</b> {{ currentTrip.status }}</p>
+      <p><b>Origem:</b> {{ displayAddress(currentTrip.origin) }}</p>
+      <p><b>Destino:</b> {{ displayAddress(currentTrip.destination) }}</p>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <div class="container">
+        <button mat-flat-button (click)="registerCurrentTrip()">Registar viagem</button>
+      </div>
+    </mat-card-actions>
+  </mat-card>
+
+  <mat-card *ngIf="currentShift && !currentTrip">
+    <mat-card-header>
+      <h3 mat-card-title>Pedidos disponíveis</h3>
+      <div style="flex: 1"></div>
+      <button mat-icon-button (click)="getTripRequests()">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="container" *ngIf="!currentTrip && requests.length === 0">
+        <p>Não há pedidos disponíveis para o turno atual.</p>
+      </div>
+
+      <table mat-table [dataSource]="requests" *ngIf="!currentTrip && requests.length > 0">
+        <!-- Distance -->
+        <ng-container matColumnDef="distance">
+          <th mat-header-cell *matHeaderCellDef>Distância</th>
+          <td mat-cell *matCellDef="let request"> {{ request.distanceToDriver.toFixed(3) }} km </td>
+        </ng-container>
+
+        <!-- Passengers -->
+        <ng-container matColumnDef="passengers">
+          <th mat-header-cell *matHeaderCellDef>Passageiros</th>
+          <td mat-cell *matCellDef="let request"> {{ request.passengerCount }} </td>
+        </ng-container>
+
+        <!-- Origin -->
+        <ng-container matColumnDef="origin">
+          <th mat-header-cell *matHeaderCellDef>Origem</th>
+          <td mat-cell *matCellDef="let request" style="white-space: pre-line;"> {{ displayAddress(request.origin) }}
+          </td>
+        </ng-container>
+
+        <!-- Destination -->
+        <ng-container matColumnDef="destination">
+          <th mat-header-cell *matHeaderCellDef>Destino</th>
+          <td mat-cell *matCellDef="let request" style="white-space: pre-line;"> {{ displayAddress(request.destination)
+            }} </td>
+        </ng-container>
+
+        <!-- Accept -->
+        <ng-container matColumnDef="accept">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let request"> <button mat-button (click)="onAcceptRequest(request)">Aceitar</button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="['distance', 'passengers', 'origin', 'destination', 'accept']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['distance', 'passengers', 'origin', 'destination', 'accept']"></tr>
+      </table>
+
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-header>
+      <h3 mat-card-title>Listagem de turnos</h3>
+      <div style="flex: 1"></div>
+      <button mat-icon-button (click)="requestTaxi()">
+        <mat-icon>add</mat-icon>
+      </button>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p *ngIf="shifts.length === 0">Não está registado em nenhum turno.</p>
+
+      <table mat-table [dataSource]="shifts" *ngIf="shifts.length > 0">
+        <!-- Início -->
+        <ng-container matColumnDef="startTime">
+          <th mat-header-cell *matHeaderCellDef>Início</th>
+          <td mat-cell *matCellDef="let shift"> {{ displayDate(shift.startTime) }} </td>
+        </ng-container>
+
+        <!-- Fim -->
+        <ng-container matColumnDef="endTime">
+          <th mat-header-cell *matHeaderCellDef>Fim</th>
+          <td mat-cell *matCellDef="let shift"> {{ displayDate(shift.endTime) }} </td>
+        </ng-container>
+
+        <!-- Táxi -->
+        <ng-container matColumnDef="taxi">
+          <th mat-header-cell *matHeaderCellDef>Táxi</th>
+          <td mat-cell *matCellDef="let shift"> {{ displayTaxi(shift.taxi) }} </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="['startTime', 'endTime', 'taxi']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['startTime', 'endTime', 'taxi']"></tr>
+      </table>
+    </mat-card-content>
+
+    <mat-card-actions *ngIf="shifts.length === 0">
+      <div class="container">
+        <button mat-flat-button (click)="requestTaxi()"> Requisitar táxi </button>
+      </div>
+    </mat-card-actions>
+  </mat-card>
+</div>

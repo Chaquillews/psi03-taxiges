@@ -1,0 +1,58 @@
+<div class='container'>
+  <mat-card>
+
+    <mat-card-content>
+      <mat-tab-group dynamicHeight>
+        <mat-tab label="Gestor">
+          <div class="tab-content">
+            <button mat-raised-button (click)="goToManager()">Entrar</button>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Motorista">
+          <div class="tab-content">
+            <form [formGroup]="driverLogin">
+              <mat-form-field appearance="outline">
+                <mat-label>Selecione o seu nome</mat-label>
+                <mat-select formControlName="driverId" (selectionChange)="onDriverSelected($event.value)">
+                  <mat-option *ngFor="let driver of drivers" [value]="driver.id" [disabled]="nameFieldDisabled">{{
+                    driver.name }}</mat-option>
+                </mat-select>
+                <button mat-icon-button *ngIf="selectedDriver" matSuffix aria-label="Clear selection"
+                  (click)="clearDriverSelection()">
+                  <mat-icon>clear</mat-icon>
+                </button>
+              </mat-form-field>
+              <div class="separator"></div>
+              <mat-form-field appearance="outline">
+                <mat-label>Introduza o seu NIF</mat-label>
+                <input matInput formControlName="driverNif" maxlength="9" placeholder="999999999" (input)="onNifInput()"
+                  [disabled]="nifFieldDisabled">
+              </mat-form-field>
+            </form>
+            <mat-error class="error" *ngIf="driverErrorMessage">{{driverErrorMessage}}</mat-error>
+            <div class="separator"></div>
+            <button mat-raised-button (click)="selectDriver()">Entrar</button>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Cliente">
+          <div class="tab-content">
+            <form [formGroup]="clientLogin">
+              <mat-form-field appearance="outline" id="clientNif" class="no-subscript-space" hideRequiredMarker>
+                <mat-label>Introduza o seu NIF</mat-label>
+                <input type="number" matInput class="no-arrows" formControlName="clientNif" placeholder="999999999" />
+              </mat-form-field>
+            </form>
+            <mat-error class="error" *ngIf="clientErrorMessage">{{clientErrorMessage}}</mat-error>
+            <div class="separator"></div>
+            <button mat-raised-button (click)="selectClient()">Entrar</button>
+            <div class="separator"></div>
+            <button mat-raised-button class="accent-raised-button" (click)="registerClient()">Criar conta</button>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </mat-card-content>
+
+  </mat-card>
+</div>
